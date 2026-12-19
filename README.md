@@ -18,6 +18,17 @@ npx remotion render StartAtMidnight out/start-at-midnight.mp4
 npx remotion render StartAtMidnight out/preview-20s.mp4 --frames=0-599   # 20 s opening preview
 ```
 
+#### Browser download fails (ECONNRESET from remotion.media)
+
+If `remotion render` stops with `Could not download Chrome Headless Shell ... ECONNRESET`,
+install the browser with the resumable installer — it retries with HTTP Range resume and
+falls back to Google's chrome-for-testing CDN, then writes Remotion's cache layout so
+renders never download again:
+
+```console
+node scripts/browser-ensure.mjs          # or: npm run browser-ensure
+```
+
 #### Studio-free web preview (recommended behind proxies / Daytona signed URLs)
 
 Remotion Studio's UI calls its own `/api/*` endpoints (source history, props,
