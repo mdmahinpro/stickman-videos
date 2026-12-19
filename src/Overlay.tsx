@@ -62,7 +62,8 @@ export const CaptionsOverlay: React.FC<{ t: number }> = ({ t }) => {
   if (a < 0.4) {
     scale = 1.055 - 0.155 * Math.pow(1 - a / 0.4, 2);
   } else if (a < 1) {
-    scale = 1 + 0.02 * Math.pow((1 - a) / 0.6, 2);
+    // continuous from the 1.055 at a=0.4 down to 1.0 at a=1
+    scale = 1 + 0.055 * Math.pow((1 - a) / 0.6, 2);
   }
   const alpha = ease(age / 0.12) * (remaining < 0.1 ? clamp(remaining / 0.1) : 1);
   const translateY = (1 - ease(age / 0.16)) * 6;

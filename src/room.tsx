@@ -2,9 +2,23 @@
 // All coordinates are design units; the stage is scaled 2x for 1920x1080.
 import React from "react";
 import { LAYOUT } from "./animation";
+import type { AmbientState } from "./animation";
 
 const INK = "#574735";
 const CORE = "#f7f7f4";
+
+/** Mix two "#rrggbb" colours (q in [0,1]). */
+const mixHex = (a: string, b: string, q: number): string => {
+  const v = Math.max(0, Math.min(1, q));
+  const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16));
+  const pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+  return (
+    "#" +
+    pa
+      .map((x, i) => Math.round(x + (pb[i] - x) * v).toString(16).padStart(2, "0"))
+      .join("")
+  );
+};
 
 const Clock: React.FC<{ minutes: number; t: number }> = ({ minutes, t }) => {
   const cx = LAYOUT.clock.x;
@@ -13,7 +27,8 @@ const Clock: React.FC<{ minutes: number; t: number }> = ({ minutes, t }) => {
   const h = ((minutes / 60) % 12) + 12; // hours on 12h dial
   const minuteAngle = ((minutes % 60) / 60) * 360;
   const hourAngle = (h % 12) * 30 + (minutes % 60) * 0.5;
-  const secondAngle = Math.floor(t * 60) * 6 % 360;
+  // smooth sweeping second hand (continuous, never a frozen tick)
+  const secondAngle = (((t * 6) % 360) + 360) % 360;
   const hand = (angleDeg: number, length: number, width: number, color: string) => {
     const a = (angleDeg - 90) * (Math.PI / 180);
     return (
@@ -52,14 +67,23 @@ const Clock: React.FC<{ minutes: number; t: number }> = ({ minutes, t }) => {
   );
 };
 
-const Window: React.FC<{ moonX: number; moonY: number; dim: number }> = ({ moonX, moonY, dim }) => {
+const Window: React.FC<{
+  moonX: number;
+  moonY: number;
+  dim: number;
+  t: number;
+  moonBob: number;
+  curtainL: number;
+  curtainR: number;
+}> = ({ moonX, moonY, dim, t, moonBob, curtainL, curtainR }) => {
   const { x0, y0, x1, y1 } = LAYOUT.window;
   const w = x1 - x0;
   const h = y1 - y0;
-  // A soft night gradient, deepening with dim.
-  const top = dim > 0.5 ? "#0e1826" : "#141f2e";
-  const mid = dim > 0.5 ? "#1c2b3f" : "#233346";
-  const low = dim > 0.5 ? "#33465a" : "#3d5064";
+  // A soft night gradient, deepening smoothly with dim (no hard colour switch).
+  const top = mixHex("#141f2e", "#0e1826", dim);
+  const mid = mixHex("#233346", "#1c2b3f", dim);
+  const low = mixHex("#3d5064", "#33465a", dim);
+  const my = moonY + moonBob;
   const ridge = (pts: string) => (
     <path d={pts} fill="#243444" stroke="none" />
   );
@@ -88,31 +112,42 @@ const Window: React.FC<{ moonX: number; moonY: number; dim: number }> = ({ moonX
       <g clipPath="url(#windowClip)">
         <rect x={x0} y={y0} width={w} height={h} fill="url(#nightSky)" />
         {stars.map(([sx, sy], i) => (
-          <circle key={i} cx={sx} cy={sy} r={i % 3 === 0 ? 0.9 : 0.6} fill="#bdcbd0" opacity={0.5 + 0.25 * Math.sin(i * 1.7)} />
+          <circle
+            key={i}
+            cx={sx}
+            cy={sy}
+            r={i % 3 === 0 ? 0.9 : 0.6}
+            fill="#bdcbd0"
+            opacity={0.42 + 0.32 * (0.5 + 0.5 * Math.sin(t * 1.4 + i * 1.9))}
+          />
         ))}
-        {/* moon with soft halo */}
-        <circle cx={moonX} cy={moonY} r={26} fill="#b9ced5" opacity={0.14} />
-        <circle cx={moonX} cy={moonY} r={13} fill="#b9ced5" opacity={0.2} />
-        <circle cx={moonX} cy={moonY} r={8.5} fill="#d6ddd3" />
-        <circle cx={moonX + 2.5} cy={moonY - 2} r={1.6} fill="#a5b6bb" opacity={0.35} />
-        <circle cx={moonX - 3.5} cy={moonY + 3} r={1.2} fill="#a5b6bb" opacity={0.3} />
-        {/* thin cloud bands */}
-        <path
-          d={`M${x0 + 12},${y0 + 70} C${x0 + 80},${y0 + 60} ${x0 + 120},${y0 + 76} ${x0 + 180},${y0 + 66} C${x0 + 210},${y0 + 60} ${x0 + 240},${y0 + 64} ${x0 + 280},${y0 + 60}`}
-          stroke="#728596"
-          strokeWidth={2}
-          fill="none"
-          opacity={0.16}
-          strokeLinecap="round"
-        />
-        <path
-          d={`M${x0 + 120},${y0 + 110} C${x0 + 170},${y0 + 102} ${x0 + 220},${y0 + 116} ${x0 + 290},${y0 + 108}`}
-          stroke="#728596"
-          strokeWidth={2}
-          fill="none"
-          opacity={0.12}
-          strokeLinecap="round"
-        />
+        {/* moon with soft halo, gently bobbing and pulsing */}
+        <circle cx={moonX} cy={my} r={26 + 1.5 * Math.sin(t * 1.1)} fill="#b9ced5" opacity={0.14 + 0.03 * Math.sin(t * 1.1)} />
+        <circle cx={moonX} cy={my} r={13} fill="#b9ced5" opacity={0.2} />
+        <circle cx={moonX} cy={my} r={8.5} fill="#d6ddd3" />
+        <circle cx={moonX + 2.5} cy={my - 2} r={1.6} fill="#a5b6bb" opacity={0.35} />
+        <circle cx={moonX - 3.5} cy={my + 3} r={1.2} fill="#a5b6bb" opacity={0.3} />
+        {/* thin cloud bands (slow drift) */}
+        <g transform={`translate(${(9 * Math.sin(t * 0.22)).toFixed(2)} 0)`}>
+          <path
+            d={`M${x0 + 12},${y0 + 70} C${x0 + 80},${y0 + 60} ${x0 + 120},${y0 + 76} ${x0 + 180},${y0 + 66} C${x0 + 210},${y0 + 60} ${x0 + 240},${y0 + 64} ${x0 + 280},${y0 + 60}`}
+            stroke="#728596"
+            strokeWidth={2}
+            fill="none"
+            opacity={0.16}
+            strokeLinecap="round"
+          />
+        </g>
+        <g transform={`translate(${(7 * Math.sin(t * 0.19 + 1.3)).toFixed(2)} 0)`}>
+          <path
+            d={`M${x0 + 120},${y0 + 110} C${x0 + 170},${y0 + 102} ${x0 + 220},${y0 + 116} ${x0 + 290},${y0 + 108}`}
+            stroke="#728596"
+            strokeWidth={2}
+            fill="none"
+            opacity={0.12}
+            strokeLinecap="round"
+          />
+        </g>
         {/* far skyline */}
         {ridge(
           `M${x0},${y0 + 200} C${x0 + 24},${y0 + 182} ${x0 + 52},${y0 + 196} ${x0 + 86},${y0 + 180} C${x0 + 120},${y0 + 166} ${x0 + 150},${y0 + 186} ${x0 + 190},${y0 + 176} C${x0 + 230},${y0 + 168} ${x0 + 260},${y0 + 182} ${x1},${y0 + 174} L${x1},${y1} L${x0},${y1} Z`
@@ -161,42 +196,52 @@ const Window: React.FC<{ moonX: number; moonY: number; dim: number }> = ({ moonX
       <line x1={x0 - 22} y1={y0 - 20} x2={x1 + 22} y2={y0 - 20} stroke="#785a3e" strokeWidth={3} strokeLinecap="round" />
       <circle cx={x0 - 22} cy={y0 - 20} r={3} fill="#866348" />
       <circle cx={x1 + 22} cy={y0 - 20} r={3} fill="#866348" />
-      {/* curtains */}
-      <path
-        d={`M${x0 - 18},${y0 - 15} L${x0 + 12},${y0 - 15} C${x0 + 9},${y0 + 40} ${x0 + 10},${y0 + 80} ${x0 - 2},${y0 + 120} L${x0 + 4},${y1 + 8} L${x0 - 24},${y1 + 14} L${x0 - 21},${y0 - 15} Z`}
-        fill="#a56452" stroke="#49362e" strokeWidth={1.1}
-      />
-      <path
-        d={`M${x1 + 4},${y0 - 15} L${x1 + 28},${y0 - 15} L${x1 + 34},${y1 + 12} L${x1 + 8},${y1 + 8} L${x1 + 16},${y0 + 110} C${x1 + 4},${y0 + 80} ${x1 + 9},${y0 + 40} ${x1 + 4},${y0 - 15} Z`}
-        fill="#955541" stroke="#49332c" strokeWidth={1.1}
-      />
-      <path
-        d={`M${x0 - 10},${y0 - 14} L${x0 + 12},${y0 - 15} C${x0 + 9},${y0 + 40} ${x0 + 10},${y0 + 80} ${x0 - 2},${y0 + 120} L${x0 + 4},${y1 + 8} L${x0 - 8},${y1 + 9} L${x0 - 12},${y0 + 120} C${x0 + 2},${y0 + 80} ${x0 + 1},${y0 + 40} ${x0 - 10},${y0 - 14} Z`}
-        fill="#5c3831" opacity={0.55}
-      />
-      <path
-        d={`M${x1 + 4},${y0 - 15} L${x1 + 16},${y0 - 15} C${x1 + 22},${y0 + 40} ${x1 + 14},${y0 + 82} ${x1 + 26},${y0 + 114} L${x1 + 20},${y1 + 10} L${x1 + 8},${y1 + 8} L${x1 + 16},${y0 + 110} C${x1 + 4},${y0 + 80} ${x1 + 9},${y0 + 40} ${x1 + 4},${y0 - 15} Z`}
-        fill="#4d302c" opacity={0.6}
-      />
-      {[x0 - 24, x0 - 15, x0 - 6].map((x) => (
-        <path key={x} d={`M${x},${y0 - 12} C${x - 1},${y0 + 52} ${x + 2},${y0 + 96} ${x - 3},${y0 + 128}`} stroke="#df9672" strokeWidth={0.8} fill="none" opacity={0.4} />
-      ))}
-      {[x1 + 8, x1 + 17, x1 + 24].map((x) => (
-        <path key={x} d={`M${x},${y0 - 12} C${x - 3},${y0 + 48} ${x + 1},${y0 + 90} ${x + 3},${y0 + 126}`} stroke="#d58b65" strokeWidth={0.8} fill="none" opacity={0.38} />
-      ))}
-      <line x1={x0 - 20} y1={y0 + 132} x2={x0 - 1} y2={y0 + 128} stroke="#dfb37b" strokeWidth={3} />
-      <line x1={x1 + 6} y1={y0 + 128} x2={x1 + 26} y2={y0 + 132} stroke="#dfb37b" strokeWidth={3} />
+      {/* curtains (gently swaying from the rod) */}
+      <g transform={`rotate(${curtainL.toFixed(3)} ${x0 + 2} ${y0 - 15})`}>
+        <path
+          d={`M${x0 - 18},${y0 - 15} L${x0 + 12},${y0 - 15} C${x0 + 9},${y0 + 40} ${x0 + 10},${y0 + 80} ${x0 - 2},${y0 + 120} L${x0 + 4},${y1 + 8} L${x0 - 24},${y1 + 14} L${x0 - 21},${y0 - 15} Z`}
+          fill="#a56452"
+          stroke="#49362e"
+          strokeWidth={1.1}
+        />
+        <path
+          d={`M${x0 - 10},${y0 - 14} L${x0 + 12},${y0 - 15} C${x0 + 9},${y0 + 40} ${x0 + 10},${y0 + 80} ${x0 - 2},${y0 + 120} L${x0 + 4},${y1 + 8} L${x0 - 8},${y1 + 9} L${x0 - 12},${y0 + 120} C${x0 + 2},${y0 + 80} ${x0 + 1},${y0 + 40} ${x0 - 10},${y0 - 14} Z`}
+          fill="#5c3831"
+          opacity={0.55}
+        />
+        {[x0 - 24, x0 - 15, x0 - 6].map((x) => (
+          <path key={x} d={`M${x},${y0 - 12} C${x - 1},${y0 + 52} ${x + 2},${y0 + 96} ${x - 3},${y0 + 128}`} stroke="#df9672" strokeWidth={0.8} fill="none" opacity={0.4} />
+        ))}
+        <line x1={x0 - 20} y1={y0 + 132} x2={x0 - 1} y2={y0 + 128} stroke="#dfb37b" strokeWidth={3} />
+      </g>
+      <g transform={`rotate(${curtainR.toFixed(3)} ${x1 + 16} ${y0 - 15})`}>
+        <path
+          d={`M${x1 + 4},${y0 - 15} L${x1 + 28},${y0 - 15} L${x1 + 34},${y1 + 12} L${x1 + 8},${y1 + 8} L${x1 + 16},${y0 + 110} C${x1 + 4},${y0 + 80} ${x1 + 9},${y0 + 40} ${x1 + 4},${y0 - 15} Z`}
+          fill="#955541"
+          stroke="#49332c"
+          strokeWidth={1.1}
+        />
+        <path
+          d={`M${x1 + 4},${y0 - 15} L${x1 + 16},${y0 - 15} C${x1 + 22},${y0 + 40} ${x1 + 14},${y0 + 82} ${x1 + 26},${y0 + 114} L${x1 + 20},${y1 + 10} L${x1 + 8},${y1 + 8} L${x1 + 16},${y0 + 110} C${x1 + 4},${y0 + 80} ${x1 + 9},${y0 + 40} ${x1 + 4},${y0 - 15} Z`}
+          fill="#4d302c"
+          opacity={0.6}
+        />
+        {[x1 + 8, x1 + 17, x1 + 24].map((x) => (
+          <path key={x} d={`M${x},${y0 - 12} C${x - 3},${y0 + 48} ${x + 1},${y0 + 90} ${x + 3},${y0 + 126}`} stroke="#d58b65" strokeWidth={0.8} fill="none" opacity={0.38} />
+        ))}
+        <line x1={x1 + 6} y1={y0 + 128} x2={x1 + 26} y2={y0 + 132} stroke="#dfb37b" strokeWidth={3} />
+      </g>
     </g>
   );
 };
 
-const Plant: React.FC = () => (
+const Plant: React.FC<{ swayDeg: number }> = ({ swayDeg }) => (
   <g>
     <ellipse cx={92} cy={478} rx={34} ry={7} fill="#172021" opacity={0.32} />
     {[
       [88, 440, -19], [85, 420, 21], [83, 462, -26], [87, 390, 11], [87, 452, 27],
     ].map(([x, y, dx], i) => (
-      <g key={i}>
+      <g key={i} transform={`rotate(${(swayDeg * (0.7 + 0.15 * i) + 0.4 * Math.sin(i * 1.7)).toFixed(3)} 88 472)`}>
         <line x1={88} y1={472} x2={x} y2={y} stroke="#263a2d" strokeWidth={1.6} />
         <path
           d={`M${x},${y + 10} C${x + dx * 1.5},${y + 2} ${x + dx * 1.3},${y - 19} ${x + dx},${y - 23} C${x},${y - 20} ${x - 3},${y - 3} ${x},${y + 10} Z`}
@@ -279,19 +324,20 @@ const Wallpaper: React.FC = () => {
   );
 };
 
-const Pendant: React.FC<{ glow: number; warmth: number }> = ({ glow, warmth }) => {
-  // pendant hangs near the desk, design x=300
+const Pendant: React.FC<{ glow: number; warmth: number; swayDeg: number }> = ({ glow, warmth, swayDeg }) => {
+  // pendant hangs near the desk, design x=300; it sways gently and its light flickers a little
   const px = 300;
-  const light = `rgba(255, ${Math.round(242 - 20 * warmth)}, ${Math.round(188 - 60 * warmth)}, ${0.09 * glow})`;
-  const shade = warmth > 0.5 ? "#c9a468" : "#bd9e65";
-  const inner = warmth > 0.5 ? "#ffe9ae" : "#f4dda0";
+  const light = `rgba(255, ${Math.round(242 - 20 * warmth)}, ${Math.round(188 - 60 * warmth)}, ${(0.09 * glow).toFixed(4)})`;
+  const shade = mixHex("#bd9e65", "#c9a468", warmth);
+  const inner = mixHex("#f4dda0", "#ffe9ae", warmth);
+  const bulb = mixHex("#fff1bb", "#fff4c6", warmth);
   return (
-    <g>
+    <g transform={`rotate(${swayDeg.toFixed(3)} ${px} 0)`}>
       <circle cx={px} cy={180} r={210} fill={light} />
       <line x1={px} y1={0} x2={px} y2={96} stroke="#605748" strokeWidth={2.1} />
       <polygon points={`${px - 22},96 ${px + 22},96 ${px + 40},135 ${px - 42},135`} fill={shade} stroke={INK} strokeWidth={1.25} />
       <ellipse cx={px} cy={134} rx={41} ry={6} fill={inner} stroke={INK} strokeWidth={1} />
-      <ellipse cx={px} cy={135} rx={21} ry={3.4} fill={warmth > 0.5 ? "#fff4c6" : "#fff1bb"} />
+      <ellipse cx={px} cy={135} rx={21} ry={3.4} fill={bulb} />
       <line x1={px - 18} y1={100} x2={px + 16} y2={100} stroke="#e0c690" strokeWidth={1} opacity={0.7} />
     </g>
   );
@@ -302,7 +348,9 @@ const DeskAndChair: React.FC<{
   pen: { x: number; y: number; angle: number; lift: number };
   typing: number;
   typingPartial: number;
-}> = ({ mug, pen, typing, typingPartial }) => {
+  t: number;
+}> = ({ mug, pen, typing, typingPartial, t }) => {
+  const screenFlicker = 1 + 0.1 * Math.sin(t * 2.7) + 0.04 * Math.sin(t * 6.1 + 0.5);
   // desk at design x 300..760, top y ~400; chair behind actor at x ~250
   return (
     <g>
@@ -345,8 +393,8 @@ const DeskAndChair: React.FC<{
         <polygon points="384,400 470,398 492,344 418,346" fill="#3a4046" stroke="#23272b" strokeWidth={1.1} />
         <polygon points="388,398 466,396 486,348 424,350" fill="#2c3339" />
         {/* screen glow: the front edge facing the actor (bottom) + faint screen content mirror on the lid's inner lip */}
-        <line x1={386} y1={400} x2={470} y2={398} stroke="#9fc7e0" strokeWidth={6} opacity={typing > 0 ? 0.75 : 0.45} />
-        <line x1={388} y1={400} x2={468} y2={398} stroke="#d8ecf5" strokeWidth={2} opacity={typing > 0 ? 0.8 : 0.5} />
+        <line x1={386} y1={400} x2={470} y2={398} stroke="#9fc7e0" strokeWidth={6} opacity={(typing > 0 ? 0.75 : 0.45) * screenFlicker} />
+        <line x1={388} y1={400} x2={468} y2={398} stroke="#d8ecf5" strokeWidth={2} opacity={(typing > 0 ? 0.8 : 0.5) * screenFlicker} />
         {/* back-lid highlight */}
         <line x1={424} y1={350} x2={486} y2={348} stroke="#4a5258" strokeWidth={1} opacity={0.6} />
         {/* pencil/typing lines won't be visible on the back; we show typed lines as light glyph
@@ -448,6 +496,19 @@ const PhoneLayer: React.FC<{
   );
 };
 
+/** Slow floating dust motes caught in the warm lamp light (never still). */
+export const DustMotes: React.FC<{ t: number }> = ({ t }) => (
+  <g>
+    {Array.from({ length: 7 }).map((_, i) => {
+      const cx = 225 + ((i * 0.37 + 0.13) % 1) * 150 + 16 * Math.sin(t * 0.23 + i * 1.9);
+      const cy = 330 - (((t * 5.2 + i * 47) % 175) + 175) % 175;
+      const r = 0.65 + 0.35 * (i % 3);
+      const a = 0.32 * (0.5 + 0.5 * Math.sin(t * 0.9 + i * 1.3)) * (0.55 + 0.45 * Math.sin(t * 0.37 + i * 0.7 + 1.2));
+      return <circle key={i} cx={cx} cy={cy} r={r} fill="#fff3c8" opacity={Math.max(0, a)} />;
+    })}
+  </g>
+);
+
 export const RoomBackdrop: React.FC<{
   clockMinutes: number;
   moonX: number;
@@ -456,14 +517,23 @@ export const RoomBackdrop: React.FC<{
   lampGlow: number;
   warmth: number;
   t: number;
-}> = ({ clockMinutes, moonX, moonY, dim, lampGlow, warmth, t }) => {
+  ambient: AmbientState;
+}> = ({ clockMinutes, moonX, moonY, dim, lampGlow, warmth, t, ambient }) => {
   return (
     <g>
       <Wallpaper />
-      <Window moonX={moonX} moonY={moonY} dim={dim} />
+      <Window
+        moonX={moonX}
+        moonY={moonY}
+        dim={dim}
+        t={t}
+        moonBob={ambient.moonBob}
+        curtainL={ambient.curtainSwayDeg}
+        curtainR={ambient.curtainSway2Deg}
+      />
       <Clock minutes={clockMinutes} t={t} />
-      <Pendant glow={lampGlow} warmth={warmth} />
-      <Plant />
+      <Pendant glow={lampGlow} warmth={warmth} swayDeg={ambient.lampSwayDeg} />
+      <Plant swayDeg={ambient.plantSwayDeg} />
     </g>
   );
 };
@@ -473,6 +543,7 @@ export const DeskLayer: React.FC<{
   pen: { x: number; y: number; angle: number; lift: number };
   typing: number;
   typingPartial: number;
+  t: number;
 }> = (p) => <DeskAndChair {...p} />;
 
 export const PhoneComponent: React.FC<{

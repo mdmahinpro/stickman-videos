@@ -10,7 +10,7 @@ import {
 } from "remotion";
 import { getWorldState, STAGE_H, STAGE_W } from "./animation";
 import { CaptionsOverlay, fontFaceCss, FONT_FAMILY, HudOverlay } from "./Overlay";
-import { DeskLayer, PhoneComponent, RoomBackdrop } from "./room";
+import { DeskLayer, DustMotes, PhoneComponent, RoomBackdrop } from "./room";
 import { Stickman } from "./Stickman";
 import { TIMELINE } from "./timeline";
 
@@ -89,8 +89,11 @@ export const StartAtMidnight: React.FC = () => {
   const zoom = 1 + push + pushMid;
   const focusX = 500;
   const focusY = 330;
-  const tx = -(focusX - 480) * (zoom - 1);
-  const ty = -(focusY - 270) * (zoom - 1);
+  // gentle handheld-style drift so the frame is never locked still (sub-1% move)
+  const bobX = 1.1 * Math.sin(t * 0.71) + 0.55 * Math.sin(t * 1.27 + 0.8);
+  const bobY = 0.8 * Math.sin(t * 0.53 + 0.5) + 0.35 * Math.sin(t * 1.10 + 2.1);
+  const tx = -(focusX - 480) * (zoom - 1) + bobX;
+  const ty = -(focusY - 270) * (zoom - 1) + bobY;
 
   // Night dim overlay: slightly darken the room (not the UI) as the moon drifts.
   const dimOpacity = world.dim * 0.34;
@@ -140,7 +143,10 @@ export const StartAtMidnight: React.FC = () => {
               lampGlow={world.lamp.glow}
               warmth={world.lamp.warmth}
               t={t}
+              ambient={world.ambient}
             />
+            {/* floating dust motes in the lamp light */}
+            <DustMotes t={t} />
             {/* pendant lamp light pool over the desk, warmer during the ending */}
             <ellipse
               cx={430}
@@ -148,7 +154,7 @@ export const StartAtMidnight: React.FC = () => {
               rx={300}
               ry={190}
               fill="url(#lampPool)"
-              opacity={0.55 + 0.45 * world.lamp.warmth}
+              opacity={(0.55 + 0.45 * world.lamp.warmth) * (1 + 0.04 * Math.sin(t * 2.15) + 0.02 * Math.sin(t * 5.3 + 0.9))}
             />
             {/* actor layer */}
             <Stickman actor={world.actor} />
@@ -159,6 +165,7 @@ export const StartAtMidnight: React.FC = () => {
               pen={world.deskProps.pen}
               typing={world.typing}
               typingPartial={world.typingPartial}
+              t={t}
             />
             {/* phone is drawn on the desk, above the desk surface */}
             <PhoneComponent phone={world.phone} />

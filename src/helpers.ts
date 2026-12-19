@@ -16,6 +16,13 @@ export const fast = (x: number): number => {
   return v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2;
 };
 
+/** Smooth 0→1→0 hump with zero slope at both ends (u in [0,1]); 0 outside. */
+export const hump = (u: number): number => {
+  const v = clamp(u);
+  const s = Math.sin(Math.PI * v);
+  return s * s;
+};
+
 /** 0 -> 1 -> 0 bell over [start, start+dur] with optional rising edge. */
 export const pulse = (t: number, start: number, dur: number, rise = 0.08): number => {
   const age = t - start;

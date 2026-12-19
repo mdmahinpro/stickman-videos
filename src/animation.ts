@@ -1,7 +1,7 @@
 // Scene and character state as a pure function of time t (seconds).
 // All cue times come from src/data/timeline.json (same cues as audio).
 import { cueAt, TIMELINE } from "./timeline";
-import { clamp, ease, fast, lerp, polar, pulse, rad, solve2, ptLerp, type Pt } from "./helpers";
+import { clamp, ease, fast, hump, lerp, polar, pulse, rad, solve2, ptLerp, type Pt } from "./helpers";
 
 export const STAGE_W = 1920;
 export const STAGE_H = 1080;
@@ -82,6 +82,21 @@ export interface WorldState {
   screenBlank: number; // laptop screen content 0..1
   lampPulse: number;
   chairCreak: number;
+  /** Ambient (always-on, smooth) motion layers */
+  ambient: AmbientState;
+}
+
+export interface AmbientState {
+  breath: number; // design px offset of the breathing cycle
+  lampSwayDeg: number; // pendant air-sway in degrees
+  lampFlicker: number; // 0.9..1.1 luminous wobble
+  curtainSwayDeg: number; // curtain hem sway
+  curtainSway2Deg: number;
+  plantSwayDeg: number;
+  moonBob: number; // vertical moon bob in design px
+  starTime: number;
+  core: number; // 0..1 glow of the laptop screen core
+  dustPhase: number;
 }
 
 const C = {
@@ -137,6 +152,7 @@ function torsoAngle(t: number): number {
   angle += 2 * shrug;
   angle += 3 * pickLean; // small forward for the phone
   angle += 26 * fwd; // leans forward over the keyboard to type
+  angle += 1.1 * Math.sin(t * 1.45 + 0.2); // subtle breathing sway
   return angle;
 }
 
@@ -189,37 +205,41 @@ export function getWorldState(t: number): WorldState {
 
   // ---- torso / body
   const leanAngle = torsoAngle(t);
-  const breath = 0.6 * Math.sin(t * 1.9);
-  const hip: Pt = [SEAT.hip[0], SEAT.hip[1] + breath * 0.3];
+  // continuous breathing (visible, but secondary to the story beats)
+  const breath = 2.4 * Math.sin(t * 1.45) + 0.6 * Math.sin(t * 2.3 + 0.6);
+  const hip: Pt = [SEAT.hip[0] + breath * 0.12, SEAT.hip[1] + breath * 0.38];
   const shoulder = polar(hip, BONES.torso, rad(leanAngle));
 
-  // ---- head: clock glance, desk glance, phone look, typing nod
+  // ---- head: clock glance, desk glance, phone look, typing nod + gentle idle drift
   const lookAtClock = pulse(t, glanceT, 0.9, 0.18) * 0.9;
   const lookAtDesk = pulse(t, deskTapT, 1.4, 0.2) * 0.35;
   const lookAtPhone =
-    (ease((t - pickT + 0.2) / 0.4) * (1 - ease((t - 27.4) / 1.0)) + pulse(t, notifyT, 1.2, 0.2) * 0.6) *
-    (1 - ease((t - 9.0) / 0.6) * 0) ;
+    (ease((t - pickT + 0.2) / 0.4) * (1 - ease((t - 27.4) / 1.0)) + pulse(t, notifyT, 1.2, 0.2) * 0.6);
   const headBias = -10 * lookAtClock + 12 * lookAtDesk + 10 * clamp(lookAtPhone);
-  const headAngle = rad(leanAngle - 6 + headBias);
+  // slow "looking around" drift so the head never freezes; bigger while resting
+  const idleHead = 3.2 * Math.sin(t * 0.62 + 0.7) + 1.3 * Math.sin(t * 1.45 + 0.3);
+  const headAngle = rad(leanAngle - 6 + headBias + idleHead);
   const headBase = polar(shoulder, BONES.headNeck, headAngle);
   const typingActive = t > type1T - 0.15 && t < type4T + 2.4;
-  const typeNod = typingActive ? 1.6 * Math.sin((t - type1T) * 7.5) * Math.exp(-(((t - type1T) * 0.25) % 1)) : 0;
-  const head: Pt = [headBase[0], headBase[1] + typeNod * 0.4];
+  const typingAmt0 = ease((t - (leanFwdT + 0.35)) / 0.5) * (1 - ease((t - 58.6) / 1.2));
+  const typeNod = typingActive ? 1.5 * Math.sin((t - type1T) * 7.5) * typingAmt0 : 0;
+  const head: Pt = [headBase[0] + breath * 0.2, headBase[1] + typeNod * 0.4 + breath * 0.75];
   const neck: Pt = ptLerp(head, shoulder, 0.27);
 
-  // ---- seated legs (fixed lengths; hip -> knee -> foot)
-  const nearFoot: Pt = [SEAT.foot[0], SEAT.foot[1]];
+  // ---- seated legs (fixed lengths; hip -> knee -> foot), with a quiet toe-tap
+  const footTap = hump((((t * 1.6) % 1) + 1) % 1) * 2.4;
+  const nearFoot: Pt = [SEAT.foot[0], SEAT.foot[1] - footTap];
   const farFoot: Pt = [SEAT.farFoot[0], SEAT.farFoot[1]];
-  const nearKnee: Pt = [SEAT.knee[0], SEAT.knee[1]];
+  const nearKnee: Pt = [SEAT.knee[0], SEAT.knee[1] - footTap * 0.35];
   const farKnee: Pt = [SEAT.knee[0] - 26, SEAT.knee[1] - 2];
 
   // ---- shoulders (near arm in front, far arm behind the torso)
   const nearShoulder: Pt = [shoulder[0] + 6, shoulder[1] + 4];
   const farShoulder: Pt = [shoulder[0] - 8, shoulder[1] + 2];
 
-  // Resting hand positions on the desk
-  const restNear: Pt = [DESK.mugHome[0] - 70, DESK.surfaceY - 6];
-  const restFar: Pt = [DESK.penHome[0] - 46, DESK.surfaceY - 4];
+  // Resting hand positions on the desk (they breathe with the body)
+  const restNear: Pt = [DESK.mugHome[0] - 70, DESK.surfaceY - 6 + breath * 0.3];
+  const restFar: Pt = [DESK.penHome[0] - 46, DESK.surfaceY - 4 + breath * 0.25];
 
   // Phone positions
   const phoneScrollPos: Pt = [462, 360];
@@ -264,7 +284,8 @@ export function getWorldState(t: number): WorldState {
     phone.y = lerp(DESK.phoneHome[1], phoneScrollPos[1], q) - Math.sin(Math.PI * q) * 14;
     phone.angle = lerp(0, 12, q);
     phone.screenOn = q;
-    phone.scroll = 30 * clamp(scrollAmt) + 12;
+    // keep the feed drifting slowly while held so it never looks frozen
+    phone.scroll = 30 * clamp(scrollAmt) + 12 + (holdingPhone ? 5.5 * (t - lift2End) : 0);
     phone.flip = 0;
     phone.heldByNear = true;
   } else if (puttingDown2) {
@@ -279,7 +300,7 @@ export function getWorldState(t: number): WorldState {
     phone.y = lerp(DESK.phoneHome[1], phoneScrollPos[1] + 2, q) - Math.sin(Math.PI * q) * 12;
     phone.angle = lerp(0, 12, q);
     phone.screenOn = q;
-    phone.scroll = 42;
+    phone.scroll = 42 + (holdingAgain ? 4.5 * (t - pickT) : 0);
     phone.flip = 0;
     phone.heldByNear = true;
   } else if (puttingDown3) {
@@ -368,7 +389,7 @@ export function getWorldState(t: number): WorldState {
   }
 
   // Shrug: hands open outward briefly
-  const shrugPulse = Math.sin(Math.PI * clamp((t - shrugT) / 0.55));
+  const shrugPulse = hump((t - shrugT) / 0.55);
   if (shrugPulse > 0) {
     nearTarget = [nearTarget[0] + 18 * shrugPulse, nearTarget[1] - 10 * shrugPulse];
     farTarget = [farTarget[0] - 16 * shrugPulse, farTarget[1] - 8 * shrugPulse];
@@ -396,16 +417,16 @@ export function getWorldState(t: number): WorldState {
   const farHand: Pt = farSol.end;
 
   // ---- desk props: mug and pen moved during the tidy
-  const mugLift = Math.sin(Math.PI * clamp((t - (deskTapT + 0.1)) / 0.9)) * 16;
+  const mugLift = hump((t - (deskTapT + 0.1)) / 0.9) * 16;
   const mugMove = ease((t - deskTapT) / 0.9) * (1 - ease((t - 15.6) / 0.9));
   const mug: DeskProps["mug"] = {
     x: DESK.mugHome[0] + mugMove * -52,
     y: DESK.mugHome[1] - mugLift,
     lift: mugLift / 16,
-    tilt: Math.sin(Math.PI * clamp((t - (deskTapT + 0.1)) / 0.9)) * 8,
+    tilt: hump((t - (deskTapT + 0.1)) / 0.9) * 8,
   };
   const penMove = ease((t - (deskTapT + 0.25)) / 0.8) * (1 - ease((t - 15.5) / 0.8));
-  const penLift = Math.sin(Math.PI * clamp((t - (deskTapT + 0.25)) / 0.7)) * 10;
+  const penLift = hump((t - (deskTapT + 0.25)) / 0.7) * 10;
   const pen: DeskProps["pen"] = {
     x: DESK.penHome[0] - penMove * 36,
     y: DESK.penHome[1] - penLift,
@@ -446,6 +467,20 @@ export function getWorldState(t: number): WorldState {
 
   const chairCreak = pulse(t, leanBackT, 0.5, 0.05) + pulse(t, leanFwdT, 0.5, 0.05);
 
+  // ---- ambient (always-on) motion: subtle air/lamp/curtain/plant/moon life
+  const ambient: AmbientState = {
+    breath,
+    lampSwayDeg: 1.05 * Math.sin(t * 0.72 + 0.4) + 0.32 * Math.sin(t * 1.9 + 0.7),
+    lampFlicker: 1 + 0.045 * Math.sin(t * 2.15) + 0.022 * Math.sin(t * 5.3 + 0.9),
+    curtainSwayDeg: 0.9 * Math.sin(t * 0.68 + 0.3) + 0.35 * Math.sin(t * 1.42),
+    curtainSway2Deg: 0.75 * Math.sin(t * 0.61 + 1.1) + 0.3 * Math.sin(t * 1.33 + 0.5),
+    plantSwayDeg: 1.9 * Math.sin(t * 0.82) + 0.6 * Math.sin(t * 1.7 + 0.4),
+    moonBob: 1.6 * Math.sin(t * 0.5) + 0.5 * Math.sin(t * 1.1),
+    starTime: t,
+    core: 0.55 + 0.45 * Math.sin(t * 2.9) * 0.5 + 0.55 * clamp(0.5 + 0.5 * Math.sin(t * 1.3 + 0.6)),
+    dustPhase: t,
+  };
+
   return {
     t,
     actor: {
@@ -461,11 +496,11 @@ export function getWorldState(t: number): WorldState {
       nearFoot,
       farKnee,
       farFoot,
-      headTilt: lookAtClock * -6 + (typingActive ? 2 : 0),
+      headTilt: lookAtClock * -6 + (typingActive ? 2 : 0) + idleHead * 0.6,
     },
     phone,
     deskProps: { mug, pen, crumbs },
-    lamp: { warmth, glow: lampGlow },
+    lamp: { warmth, glow: lampGlow * ambient.lampFlicker },
     clockMinutes,
     dim,
     moonX,
@@ -476,5 +511,6 @@ export function getWorldState(t: number): WorldState {
     screenBlank,
     lampPulse: pulse(t, chordT, 3.0, 0.5),
     chairCreak,
+    ambient,
   };
 }
