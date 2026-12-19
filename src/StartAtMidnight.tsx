@@ -14,26 +14,52 @@ import { DeskLayer, PhoneComponent, RoomBackdrop } from "./room";
 import { Stickman } from "./Stickman";
 import { TIMELINE } from "./timeline";
 
+const FONT_LOAD_TIMEOUT_MS = 2500;
+
 const useFontsReady = (): boolean => {
   const [ready, setReady] = useState(false);
   useEffect(() => {
     const handle = delayRender("Loading Poppins font");
-    const font = new FontFace(FONT_FAMILY, `url(${staticFile("fonts/Poppins-Bold.ttf")}) format("truetype")`, {
-      weight: "700",
-      style: "normal",
-    });
-    font
-      .load()
-      .then((loaded) => {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        (document.fonts as any).add(loaded);
-        return (document.fonts as unknown as { ready: Promise<unknown> }).ready;
-      })
-      .then(() => {
+    let done = false;
+    const finish = (ok: boolean) => {
+      if (done) {
+        return;
+      }
+      done = true;
+      clearTimeout(timer);
+      if (ok) {
         setReady(true);
+      }
+      continueRender(handle);
+    };
+    // Never let a slow or unreachable font file stall playback / rendering:
+    // after the timeout we continue with the CSS fallback font stack.
+    const timer = setTimeout(() => finish(false), FONT_LOAD_TIMEOUT_MS);
+    try {
+      const font = new FontFace(FONT_FAMILY, `url(${staticFile("fonts/Poppins-Bold.ttf")}) format("truetype")`, {
+        weight: "700",
+        style: "normal",
+      });
+      font
+        .load()
+        .then((loaded) => {
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          (document.fonts as any).add(loaded);
+          return (document.fonts as unknown as { ready: Promise<unknown> }).ready;
+        })
+        .then(() => finish(true))
+        .catch(() => finish(false));
+    } catch {
+      finish(false);
+    }
+    return () => {
+      // unmount safety: release the render handle
+      if (!done) {
+        done = true;
+        clearTimeout(timer);
         continueRender(handle);
-      })
-      .catch(() => continueRender(handle));
+      }
+    };
   }, []);
   return ready;
 };

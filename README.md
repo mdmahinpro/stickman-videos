@@ -18,6 +18,28 @@ npx remotion render StartAtMidnight out/start-at-midnight.mp4
 npx remotion render StartAtMidnight out/preview-20s.mp4 --frames=0-599   # 20 s opening preview
 ```
 
+#### Studio-free web preview (recommended behind proxies / Daytona signed URLs)
+
+Remotion Studio's UI calls its own `/api/*` endpoints (source history, props,
+registry checks). Behind a proxy or on a remote sandbox without the headless
+browser those calls can fail when you press Play. Use the self-contained
+Player page instead — it has **no API calls**, serves everything from the same
+origin with relative paths, and plays with sound:
+
+```console
+npm run web-preview -- --port 3001        # -> http://localhost:3001/
+```
+
+On Daytona: start it in the sandbox (e.g. `node scripts/web-preview.mjs --port 3001`)
+and open a signed preview URL for port 3001. For Studio itself on a sandbox,
+run `npx remotion browser ensure` once so its Render button has a browser.
+
+A 20 s sample render on the sandbox bypasses the browser UI entirely:
+
+```console
+python daytona_video_runner.py render-sample --composition StartAtMidnight --pull
+```
+
 ## Story beats (from `src/data/timeline.json`)
 
 | Time | HUD | Beat |
