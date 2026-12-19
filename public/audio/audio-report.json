@@ -1,0 +1,129 @@
+{
+  "voice_over": true,
+  "voice": "en-US-AndrewNeural",
+  "sample_rate": 48000,
+  "channels": 2,
+  "duration_seconds": 60.0,
+  "samples": 2880000,
+  "normalization": {
+    "input_i": "-21.07",
+    "input_tp": "-5.25",
+    "input_lra": "2.20",
+    "input_thresh": "-32.27",
+    "output_i": "-14.21",
+    "output_tp": "-1.50",
+    "output_lra": "3.30",
+    "output_thresh": "-25.04",
+    "normalization_type": "dynamic",
+    "target_offset": "0.21"
+  },
+  "cues": [
+    {
+      "id": "clock_tick_1",
+      "at": 1.017,
+      "dur": 0.05
+    },
+    {
+      "id": "glance_clock",
+      "at": 1.067,
+      "dur": 0.25
+    },
+    {
+      "id": "lean_back",
+      "at": 5.43,
+      "dur": 0.45
+    },
+    {
+      "id": "phone_notify",
+      "at": 10.817,
+      "dur": 0.1
+    },
+    {
+      "id": "scroll_1",
+      "at": 9.942,
+      "dur": 0.35
+    },
+    {
+      "id": "scroll_2",
+      "at": 11.217,
+      "dur": 0.4
+    },
+    {
+      "id": "desk_tap",
+      "at": 13.83,
+      "dur": 0.05
+    },
+    {
+      "id": "shrug",
+      "at": 19.567,
+      "dur": 0.4
+    },
+    {
+      "id": "phone_pickup",
+      "at": 21.817,
+      "dur": 0.3
+    },
+    {
+      "id": "dim_1",
+      "at": 26.88,
+      "dur": 2.0
+    },
+    {
+      "id": "dim_2",
+      "at": 28.005,
+      "dur": 2.0
+    },
+    {
+      "id": "midnight_tick",
+      "at": 37.717,
+      "dur": 0.08
+    },
+    {
+      "id": "hand_reach",
+      "at": 42.23,
+      "dur": 0.45
+    },
+    {
+      "id": "hand_stop",
+      "at": 44.055,
+      "dur": 0.35
+    },
+    {
+      "id": "phone_set",
+      "at": 45.105,
+      "dur": 0.08
+    },
+    {
+      "id": "lean_forward",
+      "at": 47.018,
+      "dur": 0.4
+    },
+    {
+      "id": "type_1",
+      "at": 48.956,
+      "dur": 0.1
+    },
+    {
+      "id": "type_2",
+      "at": 49.217,
+      "dur": 0.1
+    },
+    {
+      "id": "type_3",
+      "at": 50.317,
+      "dur": 0.1
+    },
+    {
+      "id": "type_4",
+      "at": 51.405,
+      "dur": 0.1
+    },
+    {
+      "id": "chord",
+      "at": 52.03,
+      "dur": 3.0
+    }
+  ],
+  "sources": "Voice: Microsoft Edge neural TTS (edge-tts, en-US-AndrewNeural). Music/SFX/ambience: original procedural synthesis (numpy/scipy), no external samples.",
+  "monitoring": "Numerical QA only; acoustic playback checks not available in this environment."
+}

@@ -1,0 +1,617 @@
+[
+  {
+    "word": "Eight-oh-three",
+    "offsetSec": 0.1,
+    "durSec": 0.675
+  },
+  {
+    "word": "That's",
+    "offsetSec": 1.1375,
+    "durSec": 0.2375
+  },
+  {
+    "word": "a",
+    "offsetSec": 1.3875,
+    "durSec": 0.05
+  },
+  {
+    "word": "weird",
+    "offsetSec": 1.45,
+    "durSec": 0.275
+  },
+  {
+    "word": "time",
+    "offsetSec": 1.7375,
+    "durSec": 0.25
+  },
+  {
+    "word": "to",
+    "offsetSec": 2.0,
+    "durSec": 0.0375
+  },
+  {
+    "word": "start",
+    "offsetSec": 2.05,
+    "durSec": 0.3875
+  },
+  {
+    "word": "Nobody",
+    "offsetSec": 2.8,
+    "durSec": 0.4125
+  },
+  {
+    "word": "starts",
+    "offsetSec": 3.225,
+    "durSec": 0.3125
+  },
+  {
+    "word": "a",
+    "offsetSec": 3.55,
+    "durSec": 0.05
+  },
+  {
+    "word": "big",
+    "offsetSec": 3.6125,
+    "durSec": 0.2
+  },
+  {
+    "word": "project",
+    "offsetSec": 3.825,
+    "durSec": 0.5375
+  },
+  {
+    "word": "at",
+    "offsetSec": 4.375,
+    "durSec": 0.1125
+  },
+  {
+    "word": "eight-oh-three",
+    "offsetSec": 4.5,
+    "durSec": 0.5875
+  },
+  {
+    "word": "I'll",
+    "offsetSec": 5.45,
+    "durSec": 0.1875
+  },
+  {
+    "word": "wait",
+    "offsetSec": 5.65,
+    "durSec": 0.15
+  },
+  {
+    "word": "until",
+    "offsetSec": 5.8125,
+    "durSec": 0.3125
+  },
+  {
+    "word": "nine",
+    "offsetSec": 6.1375,
+    "durSec": 0.3125
+  },
+  {
+    "word": "Clean",
+    "offsetSec": 6.8125,
+    "durSec": 0.375
+  },
+  {
+    "word": "start",
+    "offsetSec": 7.2,
+    "durSec": 0.4
+  },
+  {
+    "word": "Just",
+    "offsetSec": 7.9625,
+    "durSec": 0.2625
+  },
+  {
+    "word": "a",
+    "offsetSec": 8.2375,
+    "durSec": 0.0375
+  },
+  {
+    "word": "quick",
+    "offsetSec": 8.2875,
+    "durSec": 0.2625
+  },
+  {
+    "word": "break",
+    "offsetSec": 8.5625,
+    "durSec": 0.275
+  },
+  {
+    "word": "while",
+    "offsetSec": 8.85,
+    "durSec": 0.1625
+  },
+  {
+    "word": "I",
+    "offsetSec": 9.025,
+    "durSec": 0.05
+  },
+  {
+    "word": "wait",
+    "offsetSec": 9.0875,
+    "durSec": 0.3625
+  },
+  {
+    "word": "One",
+    "offsetSec": 9.8125,
+    "durSec": 0.25
+  },
+  {
+    "word": "short",
+    "offsetSec": 10.075,
+    "durSec": 0.2625
+  },
+  {
+    "word": "video",
+    "offsetSec": 10.35,
+    "durSec": 0.425
+  },
+  {
+    "word": "Maybe",
+    "offsetSec": 11.1375,
+    "durSec": 0.325
+  },
+  {
+    "word": "check",
+    "offsetSec": 11.475,
+    "durSec": 0.25
+  },
+  {
+    "word": "two",
+    "offsetSec": 11.7375,
+    "durSec": 0.125
+  },
+  {
+    "word": "messages",
+    "offsetSec": 11.875,
+    "durSec": 0.625
+  },
+  {
+    "word": "Actually",
+    "offsetSec": 12.8625,
+    "durSec": 0.575
+  },
+  {
+    "word": "let",
+    "offsetSec": 13.475,
+    "durSec": 0.0875
+  },
+  {
+    "word": "me",
+    "offsetSec": 13.575,
+    "durSec": 0.1125
+  },
+  {
+    "word": "organize",
+    "offsetSec": 13.7,
+    "durSec": 0.5
+  },
+  {
+    "word": "my",
+    "offsetSec": 14.2125,
+    "durSec": 0.15
+  },
+  {
+    "word": "desk",
+    "offsetSec": 14.375,
+    "durSec": 0.3375
+  },
+  {
+    "word": "first",
+    "offsetSec": 14.725,
+    "durSec": 0.45
+  },
+  {
+    "word": "can't",
+    "offsetSec": 15.3,
+    "durSec": 0.2625
+  },
+  {
+    "word": "focus",
+    "offsetSec": 15.575,
+    "durSec": 0.375
+  },
+  {
+    "word": "in",
+    "offsetSec": 15.9625,
+    "durSec": 0.075
+  },
+  {
+    "word": "a",
+    "offsetSec": 16.05,
+    "durSec": 0.025
+  },
+  {
+    "word": "mess",
+    "offsetSec": 16.0875,
+    "durSec": 0.4875
+  },
+  {
+    "word": "Wait",
+    "offsetSec": 16.9375,
+    "durSec": 0.3625
+  },
+  {
+    "word": "nine-oh-two",
+    "offsetSec": 17.625,
+    "durSec": 0.5625
+  },
+  {
+    "word": "I",
+    "offsetSec": 18.55,
+    "durSec": 0.1625
+  },
+  {
+    "word": "missed",
+    "offsetSec": 18.725,
+    "durSec": 0.2625
+  },
+  {
+    "word": "nine",
+    "offsetSec": 19.0,
+    "durSec": 0.275
+  },
+  {
+    "word": "Well",
+    "offsetSec": 19.6375,
+    "durSec": 0.3875
+  },
+  {
+    "word": "nine-oh-two",
+    "offsetSec": 20.2875,
+    "durSec": 0.5
+  },
+  {
+    "word": "feels",
+    "offsetSec": 20.8,
+    "durSec": 0.3
+  },
+  {
+    "word": "messy",
+    "offsetSec": 21.1125,
+    "durSec": 0.3
+  },
+  {
+    "word": "too",
+    "offsetSec": 21.425,
+    "durSec": 0.3
+  },
+  {
+    "word": "Okay",
+    "offsetSec": 22.0875,
+    "durSec": 0.3375
+  },
+  {
+    "word": "nine-thirty",
+    "offsetSec": 22.8625,
+    "durSec": 0.5
+  },
+  {
+    "word": "Definitely",
+    "offsetSec": 23.725,
+    "durSec": 0.5125
+  },
+  {
+    "word": "nine-thirty",
+    "offsetSec": 24.25,
+    "durSec": 0.5625
+  },
+  {
+    "word": "No",
+    "offsetSec": 25.175,
+    "durSec": 0.25
+  },
+  {
+    "word": "excuses",
+    "offsetSec": 25.4375,
+    "durSec": 0.5625
+  },
+  {
+    "word": "this",
+    "offsetSec": 26.0125,
+    "durSec": 0.175
+  },
+  {
+    "word": "time",
+    "offsetSec": 26.2,
+    "durSec": 0.3375
+  },
+  {
+    "word": "Ten-fourteen",
+    "offsetSec": 26.9,
+    "durSec": 0.7625
+  },
+  {
+    "word": "Eleven-thirty-eight",
+    "offsetSec": 28.025,
+    "durSec": 0.9375
+  },
+  {
+    "word": "Funny",
+    "offsetSec": 29.325,
+    "durSec": 0.35
+  },
+  {
+    "word": "how",
+    "offsetSec": 29.6875,
+    "durSec": 0.175
+  },
+  {
+    "word": "every",
+    "offsetSec": 29.875,
+    "durSec": 0.2
+  },
+  {
+    "word": "minute",
+    "offsetSec": 30.0875,
+    "durSec": 0.275
+  },
+  {
+    "word": "feels",
+    "offsetSec": 30.375,
+    "durSec": 0.3
+  },
+  {
+    "word": "either",
+    "offsetSec": 30.7,
+    "durSec": 0.2625
+  },
+  {
+    "word": "too",
+    "offsetSec": 30.975,
+    "durSec": 0.275
+  },
+  {
+    "word": "early",
+    "offsetSec": 31.275,
+    "durSec": 0.3125
+  },
+  {
+    "word": "to",
+    "offsetSec": 31.6,
+    "durSec": 0.0875
+  },
+  {
+    "word": "begin",
+    "offsetSec": 31.7,
+    "durSec": 0.45
+  },
+  {
+    "word": "or",
+    "offsetSec": 32.6,
+    "durSec": 0.125
+  },
+  {
+    "word": "already",
+    "offsetSec": 32.7375,
+    "durSec": 0.35
+  },
+  {
+    "word": "too",
+    "offsetSec": 33.1,
+    "durSec": 0.2625
+  },
+  {
+    "word": "late",
+    "offsetSec": 33.375,
+    "durSec": 0.2
+  },
+  {
+    "word": "to",
+    "offsetSec": 33.5875,
+    "durSec": 0.0875
+  },
+  {
+    "word": "bother",
+    "offsetSec": 33.6875,
+    "durSec": 0.425
+  },
+  {
+    "word": "The",
+    "offsetSec": 34.475,
+    "durSec": 0.1625
+  },
+  {
+    "word": "night",
+    "offsetSec": 34.65,
+    "durSec": 0.2125
+  },
+  {
+    "word": "gets",
+    "offsetSec": 34.875,
+    "durSec": 0.175
+  },
+  {
+    "word": "quieter",
+    "offsetSec": 35.0625,
+    "durSec": 0.5
+  },
+  {
+    "word": "The",
+    "offsetSec": 35.925,
+    "durSec": 0.175
+  },
+  {
+    "word": "screen",
+    "offsetSec": 36.1125,
+    "durSec": 0.3875
+  },
+  {
+    "word": "stays",
+    "offsetSec": 36.5125,
+    "durSec": 0.3625
+  },
+  {
+    "word": "blank",
+    "offsetSec": 36.8875,
+    "durSec": 0.4375
+  },
+  {
+    "word": "Midnight",
+    "offsetSec": 37.6875,
+    "durSec": 0.5375
+  },
+  {
+    "word": "Zero-zero-zero-one",
+    "offsetSec": 38.5875,
+    "durSec": 1.2375
+  },
+  {
+    "word": "Missed",
+    "offsetSec": 40.1875,
+    "durSec": 0.3125
+  },
+  {
+    "word": "again",
+    "offsetSec": 40.5125,
+    "durSec": 0.375
+  },
+  {
+    "word": "For",
+    "offsetSec": 41.25,
+    "durSec": 0.2125
+  },
+  {
+    "word": "a",
+    "offsetSec": 41.475,
+    "durSec": 0.0625
+  },
+  {
+    "word": "second",
+    "offsetSec": 41.55,
+    "durSec": 0.475
+  },
+  {
+    "word": "my",
+    "offsetSec": 42.35,
+    "durSec": 0.1125
+  },
+  {
+    "word": "hand",
+    "offsetSec": 42.4875,
+    "durSec": 0.225
+  },
+  {
+    "word": "reaches",
+    "offsetSec": 42.725,
+    "durSec": 0.3125
+  },
+  {
+    "word": "for",
+    "offsetSec": 43.05,
+    "durSec": 0.1
+  },
+  {
+    "word": "the",
+    "offsetSec": 43.1625,
+    "durSec": 0.075
+  },
+  {
+    "word": "phone",
+    "offsetSec": 43.25,
+    "durSec": 0.375
+  },
+  {
+    "word": "then",
+    "offsetSec": 44.025,
+    "durSec": 0.1125
+  },
+  {
+    "word": "stops",
+    "offsetSec": 44.15,
+    "durSec": 0.525
+  },
+  {
+    "word": "Nobody",
+    "offsetSec": 45.0375,
+    "durSec": 0.425
+  },
+  {
+    "word": "remembers",
+    "offsetSec": 45.475,
+    "durSec": 0.4625
+  },
+  {
+    "word": "what",
+    "offsetSec": 45.95,
+    "durSec": 0.15
+  },
+  {
+    "word": "time",
+    "offsetSec": 46.1125,
+    "durSec": 0.2875
+  },
+  {
+    "word": "you",
+    "offsetSec": 46.4125,
+    "durSec": 0.0875
+  },
+  {
+    "word": "started",
+    "offsetSec": 46.5125,
+    "durSec": 0.4125
+  },
+  {
+    "word": "Just",
+    "offsetSec": 47.2875,
+    "durSec": 0.2625
+  },
+  {
+    "word": "the",
+    "offsetSec": 47.5625,
+    "durSec": 0.075
+  },
+  {
+    "word": "messy",
+    "offsetSec": 47.65,
+    "durSec": 0.35
+  },
+  {
+    "word": "first",
+    "offsetSec": 48.0125,
+    "durSec": 0.3875
+  },
+  {
+    "word": "line",
+    "offsetSec": 48.4125,
+    "durSec": 0.3125
+  },
+  {
+    "word": "Start",
+    "offsetSec": 49.0875,
+    "durSec": 0.3875
+  },
+  {
+    "word": "ugly",
+    "offsetSec": 49.4875,
+    "durSec": 0.3375
+  },
+  {
+    "word": "Start",
+    "offsetSec": 50.1875,
+    "durSec": 0.4125
+  },
+  {
+    "word": "late",
+    "offsetSec": 50.6125,
+    "durSec": 0.3
+  },
+  {
+    "word": "Start",
+    "offsetSec": 51.275,
+    "durSec": 0.3625
+  },
+  {
+    "word": "at",
+    "offsetSec": 51.65,
+    "durSec": 0.0625
+  },
+  {
+    "word": "twelve-oh-two",
+    "offsetSec": 51.725,
+    "durSec": 0.675
+  }
+]

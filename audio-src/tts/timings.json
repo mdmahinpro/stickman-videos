@@ -1,0 +1,940 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+0%",
+  "leadSec": 0.25,
+  "tailSec": 0.6,
+  "duration": 53.279,
+  "words": [
+    {
+      "index": 0,
+      "word": "Eight-oh-three",
+      "clean": "eightohthree",
+      "start": 0.28,
+      "end": 0.955
+    },
+    {
+      "index": 1,
+      "word": "That's",
+      "clean": "that's",
+      "start": 1.317,
+      "end": 1.554
+    },
+    {
+      "index": 2,
+      "word": "a",
+      "clean": "a",
+      "start": 1.567,
+      "end": 1.627
+    },
+    {
+      "index": 3,
+      "word": "weird",
+      "clean": "weird",
+      "start": 1.63,
+      "end": 1.905
+    },
+    {
+      "index": 4,
+      "word": "time",
+      "clean": "time",
+      "start": 1.917,
+      "end": 2.167
+    },
+    {
+      "index": 5,
+      "word": "to",
+      "clean": "to",
+      "start": 2.18,
+      "end": 2.24
+    },
+    {
+      "index": 6,
+      "word": "start",
+      "clean": "start",
+      "start": 2.23,
+      "end": 2.618
+    },
+    {
+      "index": 7,
+      "word": "Nobody",
+      "clean": "nobody",
+      "start": 2.98,
+      "end": 3.393
+    },
+    {
+      "index": 8,
+      "word": "starts",
+      "clean": "starts",
+      "start": 3.405,
+      "end": 3.717
+    },
+    {
+      "index": 9,
+      "word": "a",
+      "clean": "a",
+      "start": 3.73,
+      "end": 3.79
+    },
+    {
+      "index": 10,
+      "word": "big",
+      "clean": "big",
+      "start": 3.792,
+      "end": 3.992
+    },
+    {
+      "index": 11,
+      "word": "project",
+      "clean": "project",
+      "start": 4.005,
+      "end": 4.542
+    },
+    {
+      "index": 12,
+      "word": "at",
+      "clean": "at",
+      "start": 4.555,
+      "end": 4.667
+    },
+    {
+      "index": 13,
+      "word": "eight-oh-three",
+      "clean": "eightohthree",
+      "start": 4.68,
+      "end": 5.268
+    },
+    {
+      "index": 14,
+      "word": "I'll",
+      "clean": "i'll",
+      "start": 5.63,
+      "end": 5.817
+    },
+    {
+      "index": 15,
+      "word": "wait",
+      "clean": "wait",
+      "start": 5.83,
+      "end": 5.98
+    },
+    {
+      "index": 16,
+      "word": "until",
+      "clean": "until",
+      "start": 5.992,
+      "end": 6.304
+    },
+    {
+      "index": 17,
+      "word": "nine",
+      "clean": "nine",
+      "start": 6.317,
+      "end": 6.63
+    },
+    {
+      "index": 18,
+      "word": "Clean",
+      "clean": "clean",
+      "start": 6.992,
+      "end": 7.367
+    },
+    {
+      "index": 19,
+      "word": "start",
+      "clean": "start",
+      "start": 7.38,
+      "end": 7.78
+    },
+    {
+      "index": 20,
+      "word": "Just",
+      "clean": "just",
+      "start": 8.143,
+      "end": 8.405
+    },
+    {
+      "index": 21,
+      "word": "a",
+      "clean": "a",
+      "start": 8.418,
+      "end": 8.478
+    },
+    {
+      "index": 22,
+      "word": "quick",
+      "clean": "quick",
+      "start": 8.467,
+      "end": 8.729
+    },
+    {
+      "index": 23,
+      "word": "break",
+      "clean": "break",
+      "start": 8.742,
+      "end": 9.017
+    },
+    {
+      "index": 24,
+      "word": "while",
+      "clean": "while",
+      "start": 9.03,
+      "end": 9.192
+    },
+    {
+      "index": 25,
+      "word": "I",
+      "clean": "i",
+      "start": 9.205,
+      "end": 9.265
+    },
+    {
+      "index": 26,
+      "word": "wait",
+      "clean": "wait",
+      "start": 9.268,
+      "end": 9.631
+    },
+    {
+      "index": 27,
+      "word": "One",
+      "clean": "one",
+      "start": 9.992,
+      "end": 10.242
+    },
+    {
+      "index": 28,
+      "word": "short",
+      "clean": "short",
+      "start": 10.255,
+      "end": 10.518
+    },
+    {
+      "index": 29,
+      "word": "video",
+      "clean": "video",
+      "start": 10.53,
+      "end": 10.955
+    },
+    {
+      "index": 30,
+      "word": "Maybe",
+      "clean": "maybe",
+      "start": 11.317,
+      "end": 11.642
+    },
+    {
+      "index": 31,
+      "word": "check",
+      "clean": "check",
+      "start": 11.655,
+      "end": 11.905
+    },
+    {
+      "index": 32,
+      "word": "two",
+      "clean": "two",
+      "start": 11.918,
+      "end": 12.043
+    },
+    {
+      "index": 33,
+      "word": "messages",
+      "clean": "messages",
+      "start": 12.055,
+      "end": 12.68
+    },
+    {
+      "index": 34,
+      "word": "Actually",
+      "clean": "actually",
+      "start": 13.043,
+      "end": 13.618
+    },
+    {
+      "index": 35,
+      "word": "let",
+      "clean": "let",
+      "start": 13.655,
+      "end": 13.742
+    },
+    {
+      "index": 36,
+      "word": "me",
+      "clean": "me",
+      "start": 13.755,
+      "end": 13.868
+    },
+    {
+      "index": 37,
+      "word": "organize",
+      "clean": "organize",
+      "start": 13.88,
+      "end": 14.38
+    },
+    {
+      "index": 38,
+      "word": "my",
+      "clean": "my",
+      "start": 14.393,
+      "end": 14.543
+    },
+    {
+      "index": 39,
+      "word": "desk",
+      "clean": "desk",
+      "start": 14.555,
+      "end": 14.893
+    },
+    {
+      "index": 40,
+      "word": "first",
+      "clean": "first",
+      "start": 14.905,
+      "end": 15.355
+    },
+    {
+      "index": 41,
+      "word": "can't",
+      "clean": "can't",
+      "start": 15.48,
+      "end": 15.742
+    },
+    {
+      "index": 42,
+      "word": "focus",
+      "clean": "focus",
+      "start": 15.755,
+      "end": 16.13
+    },
+    {
+      "index": 43,
+      "word": "in",
+      "clean": "in",
+      "start": 16.143,
+      "end": 16.218
+    },
+    {
+      "index": 44,
+      "word": "a",
+      "clean": "a",
+      "start": 16.23,
+      "end": 16.29
+    },
+    {
+      "index": 45,
+      "word": "mess",
+      "clean": "mess",
+      "start": 16.267,
+      "end": 16.755
+    },
+    {
+      "index": 46,
+      "word": "Wait",
+      "clean": "wait",
+      "start": 17.117,
+      "end": 17.48
+    },
+    {
+      "index": 47,
+      "word": "nine-oh-two",
+      "clean": "nineohtwo",
+      "start": 17.805,
+      "end": 18.367
+    },
+    {
+      "index": 48,
+      "word": "I",
+      "clean": "i",
+      "start": 18.73,
+      "end": 18.893
+    },
+    {
+      "index": 49,
+      "word": "missed",
+      "clean": "missed",
+      "start": 18.905,
+      "end": 19.168
+    },
+    {
+      "index": 50,
+      "word": "nine",
+      "clean": "nine",
+      "start": 19.18,
+      "end": 19.455
+    },
+    {
+      "index": 51,
+      "word": "Well",
+      "clean": "well",
+      "start": 19.817,
+      "end": 20.204
+    },
+    {
+      "index": 52,
+      "word": "nine-oh-two",
+      "clean": "nineohtwo",
+      "start": 20.468,
+      "end": 20.968
+    },
+    {
+      "index": 53,
+      "word": "feels",
+      "clean": "feels",
+      "start": 20.98,
+      "end": 21.28
+    },
+    {
+      "index": 54,
+      "word": "messy",
+      "clean": "messy",
+      "start": 21.293,
+      "end": 21.593
+    },
+    {
+      "index": 55,
+      "word": "too",
+      "clean": "too",
+      "start": 21.605,
+      "end": 21.905
+    },
+    {
+      "index": 56,
+      "word": "Okay",
+      "clean": "okay",
+      "start": 22.267,
+      "end": 22.604
+    },
+    {
+      "index": 57,
+      "word": "nine-thirty",
+      "clean": "ninethirty",
+      "start": 23.043,
+      "end": 23.543
+    },
+    {
+      "index": 58,
+      "word": "Definitely",
+      "clean": "definitely",
+      "start": 23.905,
+      "end": 24.418
+    },
+    {
+      "index": 59,
+      "word": "nine-thirty",
+      "clean": "ninethirty",
+      "start": 24.43,
+      "end": 24.992
+    },
+    {
+      "index": 60,
+      "word": "No",
+      "clean": "no",
+      "start": 25.355,
+      "end": 25.605
+    },
+    {
+      "index": 61,
+      "word": "excuses",
+      "clean": "excuses",
+      "start": 25.617,
+      "end": 26.18
+    },
+    {
+      "index": 62,
+      "word": "this",
+      "clean": "this",
+      "start": 26.192,
+      "end": 26.367
+    },
+    {
+      "index": 63,
+      "word": "time",
+      "clean": "time",
+      "start": 26.38,
+      "end": 26.717
+    },
+    {
+      "index": 64,
+      "word": "Ten-fourteen",
+      "clean": "tenfourteen",
+      "start": 27.08,
+      "end": 27.842
+    },
+    {
+      "index": 65,
+      "word": "Eleven-thirty-eight",
+      "clean": "eleventhirtyeight",
+      "start": 28.205,
+      "end": 29.142
+    },
+    {
+      "index": 66,
+      "word": "Funny",
+      "clean": "funny",
+      "start": 29.505,
+      "end": 29.855
+    },
+    {
+      "index": 67,
+      "word": "how",
+      "clean": "how",
+      "start": 29.867,
+      "end": 30.042
+    },
+    {
+      "index": 68,
+      "word": "every",
+      "clean": "every",
+      "start": 30.055,
+      "end": 30.255
+    },
+    {
+      "index": 69,
+      "word": "minute",
+      "clean": "minute",
+      "start": 30.267,
+      "end": 30.542
+    },
+    {
+      "index": 70,
+      "word": "feels",
+      "clean": "feels",
+      "start": 30.555,
+      "end": 30.855
+    },
+    {
+      "index": 71,
+      "word": "either",
+      "clean": "either",
+      "start": 30.88,
+      "end": 31.142
+    },
+    {
+      "index": 72,
+      "word": "too",
+      "clean": "too",
+      "start": 31.155,
+      "end": 31.43
+    },
+    {
+      "index": 73,
+      "word": "early",
+      "clean": "early",
+      "start": 31.455,
+      "end": 31.767
+    },
+    {
+      "index": 74,
+      "word": "to",
+      "clean": "to",
+      "start": 31.78,
+      "end": 31.867
+    },
+    {
+      "index": 75,
+      "word": "begin",
+      "clean": "begin",
+      "start": 31.88,
+      "end": 32.33
+    },
+    {
+      "index": 76,
+      "word": "or",
+      "clean": "or",
+      "start": 32.78,
+      "end": 32.905
+    },
+    {
+      "index": 77,
+      "word": "already",
+      "clean": "already",
+      "start": 32.917,
+      "end": 33.267
+    },
+    {
+      "index": 78,
+      "word": "too",
+      "clean": "too",
+      "start": 33.28,
+      "end": 33.543
+    },
+    {
+      "index": 79,
+      "word": "late",
+      "clean": "late",
+      "start": 33.555,
+      "end": 33.755
+    },
+    {
+      "index": 80,
+      "word": "to",
+      "clean": "to",
+      "start": 33.767,
+      "end": 33.855
+    },
+    {
+      "index": 81,
+      "word": "bother",
+      "clean": "bother",
+      "start": 33.867,
+      "end": 34.292
+    },
+    {
+      "index": 82,
+      "word": "The",
+      "clean": "the",
+      "start": 34.655,
+      "end": 34.818
+    },
+    {
+      "index": 83,
+      "word": "night",
+      "clean": "night",
+      "start": 34.83,
+      "end": 35.042
+    },
+    {
+      "index": 84,
+      "word": "gets",
+      "clean": "gets",
+      "start": 35.055,
+      "end": 35.23
+    },
+    {
+      "index": 85,
+      "word": "quieter",
+      "clean": "quieter",
+      "start": 35.242,
+      "end": 35.742
+    },
+    {
+      "index": 86,
+      "word": "The",
+      "clean": "the",
+      "start": 36.105,
+      "end": 36.28
+    },
+    {
+      "index": 87,
+      "word": "screen",
+      "clean": "screen",
+      "start": 36.292,
+      "end": 36.68
+    },
+    {
+      "index": 88,
+      "word": "stays",
+      "clean": "stays",
+      "start": 36.693,
+      "end": 37.055
+    },
+    {
+      "index": 89,
+      "word": "blank",
+      "clean": "blank",
+      "start": 37.068,
+      "end": 37.505
+    },
+    {
+      "index": 90,
+      "word": "Midnight",
+      "clean": "midnight",
+      "start": 37.867,
+      "end": 38.404
+    },
+    {
+      "index": 91,
+      "word": "Zero-zero-zero-one",
+      "clean": "zerozerozeroone",
+      "start": 38.767,
+      "end": 40.005
+    },
+    {
+      "index": 92,
+      "word": "Missed",
+      "clean": "missed",
+      "start": 40.367,
+      "end": 40.679
+    },
+    {
+      "index": 93,
+      "word": "again",
+      "clean": "again",
+      "start": 40.693,
+      "end": 41.068
+    },
+    {
+      "index": 94,
+      "word": "For",
+      "clean": "for",
+      "start": 41.43,
+      "end": 41.642
+    },
+    {
+      "index": 95,
+      "word": "a",
+      "clean": "a",
+      "start": 41.655,
+      "end": 41.718
+    },
+    {
+      "index": 96,
+      "word": "second",
+      "clean": "second",
+      "start": 41.73,
+      "end": 42.205
+    },
+    {
+      "index": 97,
+      "word": "my",
+      "clean": "my",
+      "start": 42.53,
+      "end": 42.642
+    },
+    {
+      "index": 98,
+      "word": "hand",
+      "clean": "hand",
+      "start": 42.667,
+      "end": 42.892
+    },
+    {
+      "index": 99,
+      "word": "reaches",
+      "clean": "reaches",
+      "start": 42.905,
+      "end": 43.218
+    },
+    {
+      "index": 100,
+      "word": "for",
+      "clean": "for",
+      "start": 43.23,
+      "end": 43.33
+    },
+    {
+      "index": 101,
+      "word": "the",
+      "clean": "the",
+      "start": 43.343,
+      "end": 43.418
+    },
+    {
+      "index": 102,
+      "word": "phone",
+      "clean": "phone",
+      "start": 43.43,
+      "end": 43.805
+    },
+    {
+      "index": 103,
+      "word": "then",
+      "clean": "then",
+      "start": 44.205,
+      "end": 44.317
+    },
+    {
+      "index": 104,
+      "word": "stops",
+      "clean": "stops",
+      "start": 44.33,
+      "end": 44.855
+    },
+    {
+      "index": 105,
+      "word": "Nobody",
+      "clean": "nobody",
+      "start": 45.218,
+      "end": 45.643
+    },
+    {
+      "index": 106,
+      "word": "remembers",
+      "clean": "remembers",
+      "start": 45.655,
+      "end": 46.117
+    },
+    {
+      "index": 107,
+      "word": "what",
+      "clean": "what",
+      "start": 46.13,
+      "end": 46.28
+    },
+    {
+      "index": 108,
+      "word": "time",
+      "clean": "time",
+      "start": 46.292,
+      "end": 46.58
+    },
+    {
+      "index": 109,
+      "word": "you",
+      "clean": "you",
+      "start": 46.593,
+      "end": 46.681
+    },
+    {
+      "index": 110,
+      "word": "started",
+      "clean": "started",
+      "start": 46.693,
+      "end": 47.105
+    },
+    {
+      "index": 111,
+      "word": "Just",
+      "clean": "just",
+      "start": 47.468,
+      "end": 47.731
+    },
+    {
+      "index": 112,
+      "word": "the",
+      "clean": "the",
+      "start": 47.742,
+      "end": 47.817
+    },
+    {
+      "index": 113,
+      "word": "messy",
+      "clean": "messy",
+      "start": 47.83,
+      "end": 48.18
+    },
+    {
+      "index": 114,
+      "word": "first",
+      "clean": "first",
+      "start": 48.193,
+      "end": 48.581
+    },
+    {
+      "index": 115,
+      "word": "line",
+      "clean": "line",
+      "start": 48.593,
+      "end": 48.906
+    },
+    {
+      "index": 116,
+      "word": "Start",
+      "clean": "start",
+      "start": 49.267,
+      "end": 49.655
+    },
+    {
+      "index": 117,
+      "word": "ugly",
+      "clean": "ugly",
+      "start": 49.667,
+      "end": 50.005
+    },
+    {
+      "index": 118,
+      "word": "Start",
+      "clean": "start",
+      "start": 50.367,
+      "end": 50.779
+    },
+    {
+      "index": 119,
+      "word": "late",
+      "clean": "late",
+      "start": 50.792,
+      "end": 51.092
+    },
+    {
+      "index": 120,
+      "word": "Start",
+      "clean": "start",
+      "start": 51.455,
+      "end": 51.817
+    },
+    {
+      "index": 121,
+      "word": "at",
+      "clean": "at",
+      "start": 51.83,
+      "end": 51.892
+    },
+    {
+      "index": 122,
+      "word": "twelve-oh-two",
+      "clean": "twelveohtwo",
+      "start": 51.905,
+      "end": 52.58
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.28,
+      "end": 7.962,
+      "text": "Eight-oh-three. That's a weird time to start. Nobody starts a big project at eight-oh-three. I'll wait until nine. Clean start.",
+      "shot": 1
+    },
+    {
+      "start": 8.143,
+      "end": 16.936,
+      "text": "Just a quick break while I wait. One short video. Maybe check two messages. Actually, let me organize my desk first—can't focus in a mess.",
+      "shot": 2
+    },
+    {
+      "start": 17.117,
+      "end": 26.898,
+      "text": "Wait—nine-oh-two? I missed nine. Well, nine-oh-two feels messy too. Okay, nine-thirty. Definitely nine-thirty. No excuses this time.",
+      "shot": 3
+    },
+    {
+      "start": 27.08,
+      "end": 37.686,
+      "text": "Ten-fourteen. Eleven-thirty-eight. Funny how every minute feels either too early to begin, or already too late to bother. The night gets quieter. The screen stays blank.",
+      "shot": 4
+    },
+    {
+      "start": 37.867,
+      "end": 47.287,
+      "text": "Midnight. Zero-zero-zero-one. Missed again. For a second, my hand reaches for the phone... then stops. Nobody remembers what time you started.",
+      "shot": 5
+    },
+    {
+      "start": 47.468,
+      "end": 52.76,
+      "text": "Just the messy first line. Start ugly. Start late. Start at twelve-oh-two.",
+      "shot": 6
+    }
+  ],
+  "shots": [
+    {
+      "shot": 1,
+      "start": 0,
+      "end": 8.053
+    },
+    {
+      "shot": 2,
+      "start": 8.053,
+      "end": 17.026
+    },
+    {
+      "shot": 3,
+      "start": 17.026,
+      "end": 26.989
+    },
+    {
+      "shot": 4,
+      "start": 26.989,
+      "end": 37.776
+    },
+    {
+      "shot": 5,
+      "start": 37.776,
+      "end": 47.377
+    },
+    {
+      "shot": 6,
+      "start": 47.377,
+      "end": 53.279
+    }
+  ]
+}

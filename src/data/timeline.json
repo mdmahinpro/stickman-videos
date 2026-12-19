@@ -1,0 +1,949 @@
+{
+  "version": 1,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "durationInFrames": 1800,
+  "durationSeconds": 60.0,
+  "voDuration": 53.279,
+  "voice": "en-US-AndrewNeural",
+  "beats": [
+    {
+      "id": "b1_desk_clock_lean",
+      "start": 0.0,
+      "end": 9.0,
+      "hud": {
+        "time": "20:03",
+        "progress": 0
+      },
+      "title": "Eight-oh-three"
+    },
+    {
+      "id": "b2_scroll_tidy",
+      "start": 9.0,
+      "end": 19.0,
+      "hud": {
+        "time": "20:24 → 20:48",
+        "progress": 0
+      },
+      "title": "Quick break & tidy"
+    },
+    {
+      "id": "b3_misssed_nine",
+      "start": 19.0,
+      "end": 29.0,
+      "hud": {
+        "time": "21:02",
+        "progress": 0
+      },
+      "title": "Nine-oh-two"
+    },
+    {
+      "id": "b4_dim_blank",
+      "start": 29.0,
+      "end": 40.0,
+      "hud": {
+        "time": "22:14 → 23:38",
+        "progress": 0
+      },
+      "title": "Night gets quieter"
+    },
+    {
+      "id": "b5_midnight",
+      "start": 40.0,
+      "end": 51.0,
+      "hud": {
+        "time": "00:01",
+        "progress": 0
+      },
+      "title": "Midnight"
+    },
+    {
+      "id": "b6_start_1202",
+      "start": 51.0,
+      "end": 60.0,
+      "hud": {
+        "time": "00:02",
+        "progress": 1
+      },
+      "title": "Start at 12:02"
+    }
+  ],
+  "captions": [
+    {
+      "id": "c1",
+      "start": 0.16,
+      "end": 1.297,
+      "rows": [
+        [
+          [
+            "Eight-oh-three.",
+            "kw"
+          ]
+        ]
+      ],
+      "phrase": "Eight-oh-three.",
+      "voiceStart": 0.28,
+      "voiceEnd": 0.955
+    },
+    {
+      "id": "c2",
+      "start": 1.317,
+      "end": 2.96,
+      "rows": [
+        [
+          [
+            "That's a ",
+            "base"
+          ],
+          [
+            "weird time",
+            "kw"
+          ],
+          [
+            " to start.",
+            "base"
+          ]
+        ]
+      ],
+      "phrase": "That's a weird time to start.",
+      "voiceStart": 1.317,
+      "voiceEnd": 2.618
+    },
+    {
+      "id": "c3",
+      "start": 2.98,
+      "end": 5.61,
+      "rows": [
+        [
+          [
+            "Nobody starts a big project",
+            "base"
+          ]
+        ],
+        [
+          [
+            "at ",
+            "base"
+          ],
+          [
+            "eight-oh-three.",
+            "kw"
+          ]
+        ]
+      ],
+      "phrase": "Nobody starts a big project at eight-oh-three.",
+      "voiceStart": 2.98,
+      "voiceEnd": 5.268
+    },
+    {
+      "id": "c4",
+      "start": 5.63,
+      "end": 6.972,
+      "rows": [
+        [
+          [
+            "I'll wait until ",
+            "base"
+          ],
+          [
+            "nine.",
+            "kw"
+          ]
+        ]
+      ],
+      "phrase": "I'll wait until nine.",
+      "voiceStart": 5.63,
+      "voiceEnd": 6.63
+    },
+    {
+      "id": "c5",
+      "start": 6.992,
+      "end": 8.123,
+      "rows": [
+        [
+          [
+            "Clean start.",
+            "kw"
+          ]
+        ]
+      ],
+      "phrase": "Clean start.",
+      "voiceStart": 6.992,
+      "voiceEnd": 7.78
+    },
+    {
+      "id": "c6",
+      "start": 8.143,
+      "end": 9.972,
+      "rows": [
+        [
+          [
+            "Just a ",
+            "base"
+          ],
+          [
+            "quick break",
+            "kw"
+          ],
+          [
+            " while I wait.",
+            "base"
+          ]
+        ]
+      ],
+      "phrase": "Just a quick break while I wait.",
+      "voiceStart": 8.143,
+      "voiceEnd": 9.631
+    },
+    {
+      "id": "c7",
+      "start": 9.992,
+      "end": 11.297,
+      "rows": [
+        [
+          [
+            "One ",
+            "base"
+          ],
+          [
+            "short video.",
+            "kw"
+          ]
+        ]
+      ],
+      "phrase": "One short video.",
+      "voiceStart": 9.992,
+      "voiceEnd": 10.955
+    },
+    {
+      "id": "c8",
+      "start": 11.317,
+      "end": 13.023,
+      "rows": [
+        [
+          [
+            "Maybe check ",
+            "base"
+          ],
+          [
+            "two messages.",
+            "kw"
+          ]
+        ]
+      ],
+      "phrase": "Maybe check two messages.",
+      "voiceStart": 11.317,
+      "voiceEnd": 12.68
+    },
+    {
+      "id": "c9",
+      "start": 13.043,
+      "end": 15.46,
+      "rows": [
+        [
+          [
+            "Actually, let me ",
+            "base"
+          ],
+          [
+            "organize my desk",
+            "kw"
+          ]
+        ],
+        [
+          [
+            "first—",
+            "base"
+          ]
+        ]
+      ],
+      "phrase": "Actually, let me organize my desk first—",
+      "voiceStart": 13.043,
+      "voiceEnd": 15.355
+    },
+    {
+      "id": "c10",
+      "start": 15.48,
+      "end": 17.097,
+      "rows": [
+        [
+          [
+            "can't focus in a ",
+            "base"
+          ],
+          [
+            "mess.",
+            "kw"
+          ]
+        ]
+      ],
+      "phrase": "can't focus in a mess.",
+      "voiceStart": 15.48,
+      "voiceEnd": 16.755
+    },
+    {
+      "id": "c11",
+      "start": 17.117,
+      "end": 18.71,
+      "rows": [
+        [
+          [
+            "Wait—",
+            "base"
+          ],
+          [
+            "nine-oh-two?",
+            "kw"
+          ]
+        ]
+      ],
+      "phrase": "Wait—nine-oh-two?",
+      "voiceStart": 17.117,
+      "voiceEnd": 18.367
+    },
+    {
+      "id": "c12",
+      "start": 18.73,
+      "end": 19.797,
+      "rows": [
+        [
+          [
+            "I ",
+            "base"
+          ],
+          [
+            "missed nine.",
+            "kw"
+          ]
+        ]
+      ],
+      "phrase": "I missed nine.",
+      "voiceStart": 18.73,
+      "voiceEnd": 19.455
+    },
+    {
+      "id": "c13",
+      "start": 19.817,
+      "end": 22.247,
+      "rows": [
+        [
+          [
+            "Well, ",
+            "base"
+          ],
+          [
+            "nine-oh-two",
+            "kw"
+          ],
+          [
+            " feels ",
+            "base"
+          ],
+          [
+            "messy too.",
+            "kw"
+          ]
+        ]
+      ],
+      "phrase": "Well, nine-oh-two feels messy too.",
+      "voiceStart": 19.817,
+      "voiceEnd": 21.905
+    },
+    {
+      "id": "c14",
+      "start": 22.267,
+      "end": 23.885,
+      "rows": [
+        [
+          [
+            "Okay, ",
+            "base"
+          ],
+          [
+            "nine-thirty.",
+            "kw"
+          ]
+        ]
+      ],
+      "phrase": "Okay, nine-thirty.",
+      "voiceStart": 22.267,
+      "voiceEnd": 23.543
+    },
+    {
+      "id": "c15",
+      "start": 23.905,
+      "end": 25.335,
+      "rows": [
+        [
+          [
+            "Definitely ",
+            "base"
+          ],
+          [
+            "nine-thirty.",
+            "kw"
+          ]
+        ]
+      ],
+      "phrase": "Definitely nine-thirty.",
+      "voiceStart": 23.905,
+      "voiceEnd": 24.992
+    },
+    {
+      "id": "c16",
+      "start": 25.355,
+      "end": 27.06,
+      "rows": [
+        [
+          [
+            "No excuses",
+            "kw"
+          ],
+          [
+            " this time.",
+            "base"
+          ]
+        ]
+      ],
+      "phrase": "No excuses this time.",
+      "voiceStart": 25.355,
+      "voiceEnd": 26.717
+    },
+    {
+      "id": "c17",
+      "start": 27.08,
+      "end": 28.185,
+      "rows": [
+        [
+          [
+            "Ten-fourteen.",
+            "kw"
+          ]
+        ]
+      ],
+      "phrase": "Ten-fourteen.",
+      "voiceStart": 27.08,
+      "voiceEnd": 27.842
+    },
+    {
+      "id": "c18",
+      "start": 28.205,
+      "end": 29.485,
+      "rows": [
+        [
+          [
+            "Eleven-thirty-eight.",
+            "kw"
+          ]
+        ]
+      ],
+      "phrase": "Eleven-thirty-eight.",
+      "voiceStart": 28.205,
+      "voiceEnd": 29.142
+    },
+    {
+      "id": "c19",
+      "start": 29.505,
+      "end": 32.76,
+      "rows": [
+        [
+          [
+            "Funny how every minute feels",
+            "base"
+          ]
+        ],
+        [
+          [
+            "either ",
+            "base"
+          ],
+          [
+            "too early to begin,",
+            "kw"
+          ]
+        ]
+      ],
+      "phrase": "Funny how every minute feels either too early to begin,",
+      "voiceStart": 29.505,
+      "voiceEnd": 32.33
+    },
+    {
+      "id": "c20",
+      "start": 32.78,
+      "end": 34.635,
+      "rows": [
+        [
+          [
+            "or already ",
+            "base"
+          ],
+          [
+            "too late to bother.",
+            "kw"
+          ]
+        ]
+      ],
+      "phrase": "or already too late to bother.",
+      "voiceStart": 32.78,
+      "voiceEnd": 34.292
+    },
+    {
+      "id": "c21",
+      "start": 34.655,
+      "end": 36.085,
+      "rows": [
+        [
+          [
+            "The night gets ",
+            "base"
+          ],
+          [
+            "quieter.",
+            "kw"
+          ]
+        ]
+      ],
+      "phrase": "The night gets quieter.",
+      "voiceStart": 34.655,
+      "voiceEnd": 35.742
+    },
+    {
+      "id": "c22",
+      "start": 36.105,
+      "end": 37.847,
+      "rows": [
+        [
+          [
+            "The screen stays ",
+            "base"
+          ],
+          [
+            "blank.",
+            "kw"
+          ]
+        ]
+      ],
+      "phrase": "The screen stays blank.",
+      "voiceStart": 36.105,
+      "voiceEnd": 37.505
+    },
+    {
+      "id": "c23",
+      "start": 37.867,
+      "end": 38.747,
+      "rows": [
+        [
+          [
+            "Midnight.",
+            "kw"
+          ]
+        ]
+      ],
+      "phrase": "Midnight.",
+      "voiceStart": 37.867,
+      "voiceEnd": 38.404
+    },
+    {
+      "id": "c24",
+      "start": 38.767,
+      "end": 40.347,
+      "rows": [
+        [
+          [
+            "Zero-zero-zero-one.",
+            "kw"
+          ]
+        ]
+      ],
+      "phrase": "Zero-zero-zero-one.",
+      "voiceStart": 38.767,
+      "voiceEnd": 40.005
+    },
+    {
+      "id": "c25",
+      "start": 40.367,
+      "end": 41.41,
+      "rows": [
+        [
+          [
+            "Missed again.",
+            "kw"
+          ]
+        ]
+      ],
+      "phrase": "Missed again.",
+      "voiceStart": 40.367,
+      "voiceEnd": 41.068
+    },
+    {
+      "id": "c26",
+      "start": 41.43,
+      "end": 44.185,
+      "rows": [
+        [
+          [
+            "For a second, my ",
+            "base"
+          ],
+          [
+            "hand reaches",
+            "kw"
+          ]
+        ],
+        [
+          [
+            "for the phone...",
+            "base"
+          ]
+        ]
+      ],
+      "phrase": "For a second, my hand reaches for the phone...",
+      "voiceStart": 41.43,
+      "voiceEnd": 43.805
+    },
+    {
+      "id": "c27",
+      "start": 44.205,
+      "end": 45.198,
+      "rows": [
+        [
+          [
+            "then ",
+            "base"
+          ],
+          [
+            "stops.",
+            "kw"
+          ]
+        ]
+      ],
+      "phrase": "then stops.",
+      "voiceStart": 44.205,
+      "voiceEnd": 44.855
+    },
+    {
+      "id": "c28",
+      "start": 45.218,
+      "end": 47.448,
+      "rows": [
+        [
+          [
+            "Nobody remembers",
+            "base"
+          ]
+        ],
+        [
+          [
+            "what time you started.",
+            "kw"
+          ]
+        ]
+      ],
+      "phrase": "Nobody remembers what time you started.",
+      "voiceStart": 45.218,
+      "voiceEnd": 47.105
+    },
+    {
+      "id": "c29",
+      "start": 47.468,
+      "end": 49.247,
+      "rows": [
+        [
+          [
+            "Just the ",
+            "base"
+          ],
+          [
+            "messy first line.",
+            "kw"
+          ]
+        ]
+      ],
+      "phrase": "Just the messy first line.",
+      "voiceStart": 47.468,
+      "voiceEnd": 48.906
+    },
+    {
+      "id": "c30",
+      "start": 49.267,
+      "end": 50.347,
+      "rows": [
+        [
+          [
+            "Start ",
+            "base"
+          ],
+          [
+            "ugly.",
+            "kw"
+          ]
+        ]
+      ],
+      "phrase": "Start ugly.",
+      "voiceStart": 49.267,
+      "voiceEnd": 50.005
+    },
+    {
+      "id": "c31",
+      "start": 50.367,
+      "end": 51.435,
+      "rows": [
+        [
+          [
+            "Start ",
+            "base"
+          ],
+          [
+            "late.",
+            "kw"
+          ]
+        ]
+      ],
+      "phrase": "Start late.",
+      "voiceStart": 50.367,
+      "voiceEnd": 51.092
+    },
+    {
+      "id": "c32",
+      "start": 51.455,
+      "end": 59.75,
+      "rows": [
+        [
+          [
+            "Start at ",
+            "base"
+          ],
+          [
+            "twelve-oh-two.",
+            "kw"
+          ]
+        ]
+      ],
+      "phrase": "Start at twelve-oh-two.",
+      "voiceStart": 51.455,
+      "voiceEnd": 52.58
+    }
+  ],
+  "cues": [
+    {
+      "id": "clock_tick_1",
+      "at": 1.017,
+      "dur": 0.05
+    },
+    {
+      "id": "glance_clock",
+      "at": 1.067,
+      "dur": 0.25
+    },
+    {
+      "id": "lean_back",
+      "at": 5.43,
+      "dur": 0.45
+    },
+    {
+      "id": "phone_notify",
+      "at": 10.817,
+      "dur": 0.1
+    },
+    {
+      "id": "scroll_1",
+      "at": 9.942,
+      "dur": 0.35
+    },
+    {
+      "id": "scroll_2",
+      "at": 11.217,
+      "dur": 0.4
+    },
+    {
+      "id": "desk_tap",
+      "at": 13.83,
+      "dur": 0.05
+    },
+    {
+      "id": "shrug",
+      "at": 19.567,
+      "dur": 0.4
+    },
+    {
+      "id": "phone_pickup",
+      "at": 21.817,
+      "dur": 0.3
+    },
+    {
+      "id": "dim_1",
+      "at": 26.88,
+      "dur": 2.0
+    },
+    {
+      "id": "dim_2",
+      "at": 28.005,
+      "dur": 2.0
+    },
+    {
+      "id": "midnight_tick",
+      "at": 37.717,
+      "dur": 0.08
+    },
+    {
+      "id": "hand_reach",
+      "at": 42.23,
+      "dur": 0.45
+    },
+    {
+      "id": "hand_stop",
+      "at": 44.055,
+      "dur": 0.35
+    },
+    {
+      "id": "phone_set",
+      "at": 45.105,
+      "dur": 0.08
+    },
+    {
+      "id": "lean_forward",
+      "at": 47.018,
+      "dur": 0.4
+    },
+    {
+      "id": "type_1",
+      "at": 48.956,
+      "dur": 0.1
+    },
+    {
+      "id": "type_2",
+      "at": 49.217,
+      "dur": 0.1
+    },
+    {
+      "id": "type_3",
+      "at": 50.317,
+      "dur": 0.1
+    },
+    {
+      "id": "type_4",
+      "at": 51.405,
+      "dur": 0.1
+    },
+    {
+      "id": "chord",
+      "at": 52.03,
+      "dur": 3.0
+    }
+  ],
+  "hud": [
+    {
+      "start": 0.0,
+      "end": 9.0,
+      "time": "20:03",
+      "progress": 0.0
+    },
+    {
+      "start": 9.0,
+      "end": 9.15,
+      "time": "20:24",
+      "progress": 0.0
+    },
+    {
+      "start": 9.15,
+      "end": 13.4,
+      "time": "20:24",
+      "progress": 0.0,
+      "spin": true
+    },
+    {
+      "start": 13.4,
+      "end": 19.0,
+      "time": "20:48",
+      "progress": 0.0
+    },
+    {
+      "start": 19.0,
+      "end": 29.0,
+      "time": "21:02",
+      "progress": 0.0
+    },
+    {
+      "start": 29.0,
+      "end": 29.1,
+      "time": "22:14",
+      "progress": 0.0
+    },
+    {
+      "start": 29.1,
+      "end": 31.2,
+      "time": "22:14",
+      "progress": 0.0
+    },
+    {
+      "start": 31.2,
+      "end": 40.0,
+      "time": "23:38",
+      "progress": 0.0
+    },
+    {
+      "start": 40.0,
+      "end": 51.0,
+      "time": "00:01",
+      "progress": 0.0
+    },
+    {
+      "start": 51.0,
+      "end": 60.0,
+      "time": "00:02",
+      "progress": 1.0
+    }
+  ],
+  "clockKeys": [
+    {
+      "t": 0.0,
+      "m": 1203
+    },
+    {
+      "t": 9.0,
+      "m": 1203
+    },
+    {
+      "t": 9.3,
+      "m": 1224
+    },
+    {
+      "t": 13.4,
+      "m": 1224,
+      "spin": true
+    },
+    {
+      "t": 19.0,
+      "m": 1248
+    },
+    {
+      "t": 19.4,
+      "m": 1262
+    },
+    {
+      "t": 29.0,
+      "m": 1262
+    },
+    {
+      "t": 29.3,
+      "m": 1334
+    },
+    {
+      "t": 31.2,
+      "m": 1334
+    },
+    {
+      "t": 40.0,
+      "m": 1418
+    },
+    {
+      "t": 51.0,
+      "m": 1442
+    },
+    {
+      "t": 60.0,
+      "m": 1442
+    }
+  ]
+}

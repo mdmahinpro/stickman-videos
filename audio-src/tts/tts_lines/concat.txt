@@ -1,0 +1,3 @@
+file 'D:/AI Cartoon/Daytona/stickman-videos/audio-src/tts/tts_lines/lead.wav'
+file 'D:/AI Cartoon/Daytona/stickman-videos/audio-src/tts/tts_lines/continuous_trimmed.wav'
+file 'D:/AI Cartoon/Daytona/stickman-videos/audio-src/tts/tts_lines/tail.wav'

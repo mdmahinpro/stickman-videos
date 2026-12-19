@@ -1,0 +1,14 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+0%",
+  "leadSec": 0.25,
+  "tailSec": 0.6,
+  "lines": [
+    { "shot": 1, "text": "Eight-oh-three. That's a weird time to start. Nobody starts a big project at eight-oh-three. I'll wait until nine. Clean start." },
+    { "shot": 2, "text": "Just a quick break while I wait. One short video. Maybe check two messages. Actually, let me organize my desk first—can't focus in a mess." },
+    { "shot": 3, "text": "Wait—nine-oh-two? I missed nine. Well, nine-oh-two feels messy too. Okay, nine-thirty. Definitely nine-thirty. No excuses this time." },
+    { "shot": 4, "text": "Ten-fourteen. Eleven-thirty-eight. Funny how every minute feels either too early to begin, or already too late to bother. The night gets quieter. The screen stays blank." },
+    { "shot": 5, "text": "Midnight. Zero-zero-zero-one. Missed again. For a second, my hand reaches for the phone... then stops. Nobody remembers what time you started." },
+    { "shot": 6, "text": "Just the messy first line. Start ugly. Start late. Start at twelve-oh-two." }
+  ]
+}
